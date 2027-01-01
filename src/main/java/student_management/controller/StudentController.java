@@ -42,8 +42,8 @@ public class StudentController {
 
     //delete student
     @DeleteMapping("/{id}")
-    public boolean deleteStudent(@PathVariable int id) {
-        return studentService.deleteStudent(id);
+    public void deleteStudent(@PathVariable int id) {
+         studentService.deleteStudent(id);
 
     }
 

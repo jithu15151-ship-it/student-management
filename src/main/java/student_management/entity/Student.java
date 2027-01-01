@@ -1,17 +1,26 @@
 package student_management.entity;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table(name="students")
 public class Student {
+    @Id
+    @GeneratedValue(strategy= GenerationType.IDENTITY)
+    private int id;
+
+
     private String name,email,course;
-    private int id,age;
+    private int age;
 
     public Student() {
     }
 
-    public Student(String name, String email, String course, int id, int age) {
+    public Student(String name, String email, String course, int age) {
         this.name = name;
         this.email = email;
         this.course = course;
-        this.id = id;
+
         this.age = age;
     }
 

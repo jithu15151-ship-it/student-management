@@ -16,25 +16,37 @@ public class StudentService {
 
     public boolean addStudent(Student student) {
         if (student.getAge() >= 18) {
-            studentRepository.addStudent(student);
+            studentRepository.save(student);
             return true;
         }
         return false;
     }
 
     public List<Student> getAllStudent() {
-        return studentRepository.getAllStudent();
+        return studentRepository.findAll();
     }
 
-    public boolean updateStudent(int id, Student updatedStudent) {
-        return studentRepository.updateStudent(id, updatedStudent);
-    }
-
-    public boolean deleteStudent(int id) {
-        return studentRepository.deleteStudent(id);
+    public void deleteStudent(int id) {
+        if (studentRepository.existsById(id)) {
+            studentRepository.deleteById(id);
+            return;
+        }
     }
 
     public Student getStudentById(int id) {
-        return studentRepository.getStudentById(id);
+        return studentRepository.findById(id).orElse(null);
+    }
+
+    public boolean updateStudent(int id,Student updatedStudent) {
+        if(!studentRepository.existsById(id)){
+            return false;
+        }
+        Student existingStudent = getStudentById(id);
+        existingStudent.setName(updatedStudent.getName());
+        existingStudent.setAge(updatedStudent.getAge());
+        existingStudent.setCourse(updatedStudent.getCourse());
+        existingStudent.setEmail(updatedStudent.getEmail());
+        studentRepository.save(existingStudent);
+        return true;
     }
 }
